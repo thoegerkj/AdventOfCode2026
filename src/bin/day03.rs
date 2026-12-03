@@ -1,4 +1,4 @@
-fn part1(_input: &str) -> u64 {
+fn put_in_grid(_input: &str) -> (Vec<Vec<char>>, usize, usize) {
     let n = _input.lines().next().unwrap().len();
     let m = _input.lines().count();
     println!("{}: n = {}, m = {}", _input, n, m);
@@ -11,6 +11,10 @@ fn part1(_input: &str) -> u64 {
         grid.push(row);
     }
     println!();
+    (grid, n, m)
+}
+fn part1(_input: &str) -> u64 {
+    let (grid, n, m) = put_in_grid(_input);
     let mut res = 0;
     for i in 0..n {
         for j in 0..m {
