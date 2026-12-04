@@ -1,26 +1,20 @@
 fn fits<'a>(barcode: &[char],ins: &'a mut[char]) -> (bool, &'a [char]) {
-    println!("fits called with barcode = {:?} and ins = {:?}", barcode, ins);
+    // println!("fits called with barcode = {:?} and ins = {:?}", barcode, ins);
     // base case
     if barcode.len() < ins.len() {
-        let mut res = true;
         for (i, &c) in barcode.iter().enumerate() {
             if ins[i] == '?' {ins[i] = c};
-            res = res && (c == '?' || ins[i] == c);
+            if !(c == '?' ||ins[i] == barcode[i]) {return (false, ins)};
         }
-        return (res, ins)
+        return (true, ins)
     };
     // recursion
-    let mut res = true;
     for i in 0..ins.len() {
         let c = barcode[i];
         if ins[i] == '?' {ins[i] = c} 
-        res = res && ( c == '?' ||ins[i] == barcode[i]);
+        if !(c == '?' ||ins[i] == barcode[i]) {return (false, ins)};
     }
-    if res {
-        fits(&barcode[ins.len()..], ins)
-    } else {
-        (false, ins)
-    }
+    fits(&barcode[ins.len()..], ins)
 }
 
 fn print_ins(barcode: &[char]) -> u64 {
@@ -33,8 +27,8 @@ fn print_ins(barcode: &[char]) -> u64 {
         let (fits, fins) = fits(barcode, &mut ins);
         if fits {
             println!("found working pattern: {:?}", fins);
-            println!("for: {:?}", barcode);
-            println!("...");
+            //println!("for: {:?}", barcode);
+            //println!("...");
             return i as u64;
         }
     }
@@ -54,7 +48,12 @@ fn part1(_input: &str) -> u64 {
 }
 
 fn part2(_input: &str) -> u64 {
-    todo!()
+    let mut res = String::from("");
+    for l in _input.trim().lines() {
+        res += l;
+    }
+    println!("{}",res);
+    part1(&res)
 }
 
 fn main() {
@@ -76,6 +75,21 @@ o??v???y
 ???";
     const EXAMPLE2: &str = 
 "o??yy?";
+    const EXAMPLE3: &str =
+"rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r";
 
     #[test]
     fn example1() {
@@ -87,8 +101,7 @@ o??v???y
     }
 
     #[test]
-    #[ignore = "enable once part 2 is unlocked"]
     fn example3() {
-        assert_eq!(part2(EXAMPLE), 0);
+        assert_eq!(part2(EXAMPLE3), 16);
     }
 }
