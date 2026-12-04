@@ -1,7 +1,6 @@
 fn put_in_grid(_input: &str) -> (Vec<Vec<char>>, usize, usize) {
     let n = _input.lines().next().unwrap().len();
     let m = _input.lines().count();
-    println!("{}: n = {}, m = {}", _input, n, m);
     let mut grid = Vec::new();
     for line in _input.lines() {
         let mut row = Vec::new();
@@ -10,7 +9,6 @@ fn put_in_grid(_input: &str) -> (Vec<Vec<char>>, usize, usize) {
         }
         grid.push(row);
     }
-    println!();
     (grid, n, m)
 }
 fn part1(_input: &str) -> u64 {
@@ -19,9 +17,7 @@ fn part1(_input: &str) -> u64 {
     for i in 0..n {
         for j in 0..m {
             res += squares(&grid, i, j, n, m);
-            print!("{}", grid[i][j]);
         }
-        println!();
     }
 
     fn squares (grid: &Vec<Vec<char>>, i: usize, j: usize, n: usize, m: usize) -> u64 {
@@ -40,7 +36,36 @@ fn part1(_input: &str) -> u64 {
 }
 
 fn part2(_input: &str) -> u64 {
-    todo!()
+    let (grid, n, m) = put_in_grid(_input);
+
+    println!("{}: n = {}, m = {}", _input, n, m);
+    println!();
+    let mut res = 0;
+    for i in 0..n {
+        for j in 0..m {
+            if grid[i][j] == '#' {
+                res += squares(&grid, i, j, n, m);
+            }
+            print!("{}", grid[i][j]);
+        }
+        println!();
+    }
+
+    fn squares (grid: &Vec<Vec<char>>, i: usize, j: usize, n: usize, m: usize) -> u64 {
+        let mut res = 0;
+        for k in 1..n {
+            for l in 0..m {
+                if l <= j && (j+k) < m && (i+l+k)<n &&
+                   grid[i][j] == '#' && 
+                   grid[i+l][j+k] == '#' && 
+                   grid[i+k][j-l] == '#' && 
+                   grid[i+k+l][j+k-l] == '#' 
+                {res += 1;} 
+            }
+        }
+        res
+    }
+    res
 }
 
 fn main() {
@@ -117,6 +142,66 @@ mod tests {
 #####
 #####";
 
+    const ONESQ11: &str = 
+"#...#
+.....
+.....
+.....
+#...#";
+    const ONESQ12: &str = 
+".#...
+....#
+.....
+#....
+...#.";
+    const ONESQ13: &str = 
+".#...
+....#
+.....
+#....
+...#.";
+    const ONESQ14: &str = 
+"....#..
+.......
+#......
+.......
+......#
+.......
+..#....";
+
+    const SIXSQ15: &str = 
+"#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#";
+    const SIXSQ16: &str = 
+"..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..";
+
+    const FIVESQ17: &str = 
+"#.###
+.##.#
+##.##
+.#.#.
+.##.#";
+    const HUNDRED96SQ18: &str = 
+"#######
+#######
+#######
+#######
+#######
+#######
+#######";
+
+
     #[test]
     fn example1() {
         assert_eq!(part1(ONESQ1), 1);
@@ -159,8 +244,35 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "enable once part 2 is unlocked"]
     fn example11() {
-        assert_eq!(part2(ONESQ1), 0);
+        assert_eq!(part2(ONESQ11), 1);
+    }
+    #[test]
+    fn example12() {
+        assert_eq!(part2(ONESQ12), 1);
+    }
+    #[test]
+    fn example13() {
+        assert_eq!(part2(ONESQ13), 1);
+    }
+    #[test]
+    fn example14() {
+        assert_eq!(part2(ONESQ14), 1);
+    }
+    #[test]
+    fn example15() {
+        assert_eq!(part2(SIXSQ15), 6);
+    }
+    #[test]
+    fn example16() {
+        assert_eq!(part2(SIXSQ16), 6);
+    }
+    #[test]
+    fn example17() {
+        assert_eq!(part2(FIVESQ17), 5);
+    }
+    #[test]
+    fn example18() {
+        assert_eq!(part2(HUNDRED96SQ18), 196);
     }
 }
