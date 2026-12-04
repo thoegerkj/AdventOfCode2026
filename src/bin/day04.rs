@@ -19,11 +19,8 @@ fn fits<'a>(barcode: &[char],ins: &'a mut[char]) -> (bool, &'a [char]) {
 
 fn print_ins(barcode: &[char]) -> u64 {
     let n = barcode.len();
-    for i in 1..n+1 {
-        let mut ins = Vec::new();
-        for &c in barcode.iter().take(i) {
-            ins.push(c);
-        }
+    for i in 1..=n {
+        let mut ins = barcode[..i].to_vec();
         let (fits, fins) = fits(barcode, &mut ins);
         if fits {
             println!("found working pattern: {:?}", fins);
@@ -36,23 +33,29 @@ fn print_ins(barcode: &[char]) -> u64 {
     panic!("not found???")
 }
 fn part1(_input: &str) -> u64 {
-    let mut res = 0;
-    for line in _input.trim().lines() {
-        let mut barcode = Vec::new();
-        for c in line.chars() {
-            barcode.push(c);
-        }
-        res += print_ins(&barcode);
-    }
-    res
+    // let mut res = 0;
+    // for line in _input.trim().lines() {
+    //     let mut barcode = Vec::new();
+    //     for c in line.chars() {
+    //         barcode.push(c);
+    //     }
+    //     res += print_ins(&barcode);
+    // }
+    // res
+    _input.trim()
+          .lines()
+          .map( |line| {
+              let mut barcode = Vec::new();
+              for c in line.chars() {
+                  barcode.push(c);
+              }
+              print_ins(&barcode)
+            })
+          .sum()
 }
 
 fn part2(_input: &str) -> u64 {
-    let mut res = String::from("");
-    for l in _input.trim().lines() {
-        res += l;
-    }
-    println!("{}",res);
+    let res: String = _input.trim().lines().collect();
     part1(&res)
 }
 
