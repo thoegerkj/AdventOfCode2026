@@ -30,6 +30,7 @@
               pre-commit
               rustPackages.clippy
               rust-analyzer
+              z3
             ];
             RUST_SRC_PATH = rustPlatform.rustLibSrc;
           };
