@@ -1,4 +1,5 @@
 use std::collections::{HashMap, HashSet};
+use regex::regex;
 
 fn string_to_graph(input: &str) -> HashMap<usize, HashSet<usize>> {
     let mut graph: HashMap<usize, HashSet<usize>> = HashMap::new();
