@@ -1,14 +1,14 @@
 use regex::regex;
 
-fn parse_input(_input: &str) -> (Vec<char>, usize, usize) {
+fn parse_input(_input: &str) -> (Vec<char>, u64, u64) {
     let mut lines = _input.lines();
     let seedline = lines.next().unwrap();
     let startline = lines.next().unwrap();
     let lengthline = lines.next().unwrap();
 
     let seed: Vec<char> = String::from(&regex!(r"Seed: (\w+?)$").captures(seedline).unwrap()[1]).chars().collect();
-    let start:usize = regex!(r"Password start: (\d+?)$").captures(startline).unwrap()[1].parse().unwrap();
-    let length:usize = regex!(r"Password length: (\d+?)$").captures(lengthline).unwrap()[1].parse().unwrap();
+    let start:u64 = regex!(r"Password start: (\d+?)$").captures(startline).unwrap()[1].parse().unwrap();
+    let length:u64 = regex!(r"Password length: (\d+?)$").captures(lengthline).unwrap()[1].parse().unwrap();
 
     (seed, start, length)
 }
@@ -36,17 +36,44 @@ fn find_pw(seed: Vec<char>, start: usize, length: usize) -> String {
     let res:String = next[start-1..start+length-1].iter().collect();
     res
 }
+
 fn part1(_input: &str) -> String {
     let (seed, start, length) = parse_input(_input);
     println!("Seed: {seed:?}, start: {start}, length: {length}");
-    find_pw(seed, start, length)
+    find_pw(seed, start as usize, length as usize)
+}
+
+fn find_index(i: u64, len: u64) -> u64 {
+    println!("Called find_index with i={i} len={len}");
+    if i <= len {
+        println!("found {i}");
+        return i-1;
+    }
+    let mut block_end = len;
+    let mut steps = 0;
+    while block_end < i {
+        steps += 1;
+        block_end += steps;
+    }
+    println!("block_end={block_end} steps={steps}");
+    find_index(steps+(block_end-i), len)
+}
+
+fn find_pw2(seed: Vec<char>, start: u64, length: u64) -> String {
+    let mut res: Vec<char> = Vec::new();
+    for i in start..start+length {
+        println!("Finding letter at {i}");
+        res.push(seed[find_index(i, seed.len() as u64) as usize]);
+    }
+    let res:String = res.iter().collect();
+    res
 }
 
 fn part2(_input: &str) -> String {
     let (seed, start, length) = parse_input(_input);
-    let add: usize = 100000000000000;
+    let add: u64 = 100000000000000;
     println!("Seed: {seed:?}, start: {}, length: {length}",start+add);
-    find_pw(seed, start+add, length)
+    find_pw2(seed, start+add, length)
 }
 
 fn main() {
@@ -64,14 +91,24 @@ mod tests {
 Password start: 60
 Password length: 8
 ";
+    const EXAMPLE2: &str = 
+"Seed: abcdef
+Password start: 20
+Password length: 1
+";
 
     #[test]
     fn example1() {
         assert_eq!(part1(EXAMPLE), String::from("dceacbed"));
     }
 
+    // #[test]
+    // fn example2() {
+    //     assert_eq!(part2(EXAMPLE2), String::from("f"));
+    // }
+
     #[test]
-    fn example2() {
+    fn example3() {
         assert_eq!(part2(EXAMPLE), String::from("edebcaac"));
     }
 }
