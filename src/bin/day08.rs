@@ -60,13 +60,17 @@ fn find_index(i: u64, len: u64) -> u64 {
 }
 
 fn find_pw2(seed: Vec<char>, start: u64, length: u64) -> String {
-    let mut res: Vec<char> = Vec::new();
-    for i in start..start+length {
-        println!("Finding letter at {i}");
-        res.push(seed[find_index(i, seed.len() as u64) as usize]);
-    }
-    let res:String = res.iter().collect();
-    res
+    // let mut res: Vec<char> = Vec::new();
+    // for i in start..start+length {
+    //     println!("Finding letter at {i}");
+    //     res.push(seed[find_index(i, seed.len() as u64) as usize]);
+    // }
+    // let res:String = res.iter().collect();
+    // res
+    (start..start+length)
+        .map(|i| seed[find_index(i, seed.len() as u64) as usize])
+        .collect()
+
 }
 
 fn part2(_input: &str) -> String {
